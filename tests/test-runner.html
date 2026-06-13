@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Chromapix — Tests</title>
+  <style>
+    body { font-family: monospace; padding: 20px; background: #f7f2eb; }
+    .pass { color: green; } .fail { color: red; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h2>Chromapix Test Runner</h2>
+  <div id="results"></div>
+  <script src="../content/color-namer.js"></script>
+  <script>
+    const results = document.getElementById('results');
+    let passed = 0, failed = 0;
+
+    function assert(description, actual, expected) {
+      const ok = actual === expected;
+      ok ? passed++ : failed++;
+      results.innerHTML += `<div class="${ok ? 'pass' : 'fail'}">${ok ? '✓' : '✗'} ${description}: got "${actual}"${ok ? '' : ` (expected "${expected}")`}</div>`;
+    }
+
+    assert('noir pur', nameColor('#0a0a0a'), 'NOIR');
+    assert('blanc cassé', nameColor('#f5f5f0'), 'BLANC CASSÉ');
+    assert('graphite', nameColor('#2d2d2d'), 'GRAPHITE');
+    assert('terracotta', nameColor('#C8502A'), 'TERRACOTTA');
+    assert('ocre doré', nameColor('#E8C547'), 'OCRE DORÉ');
+    assert('sauge', nameColor('#8BA888'), 'SAUGE');
+    assert('marine', nameColor('#1a2b5c'), 'MARINE');
+    assert('bordeaux', nameColor('#5c1a1a'), 'BORDEAUX');
+
+    results.innerHTML += `<hr><strong>${passed} passés, ${failed} échoués</strong>`;
+  </script>
+</body>
+</html>
