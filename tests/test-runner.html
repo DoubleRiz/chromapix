@@ -9,29 +9,63 @@
   </style>
 </head>
 <body>
-  <h2>Chromapix Test Runner</h2>
-  <div id="results"></div>
-  <script src="../content/color-namer.js"></script>
-  <script>
-    const results = document.getElementById('results');
-    let passed = 0, failed = 0;
+<h2>Chromapix Test Runner</h2>
+<div id="results"></div>
 
-    function assert(description, actual, expected) {
-      const ok = actual === expected;
-      ok ? passed++ : failed++;
-      results.innerHTML += `<div class="${ok ? 'pass' : 'fail'}">${ok ? '✓' : '✗'} ${description}: got "${actual}"${ok ? '' : ` (expected "${expected}")`}</div>`;
-    }
+<h3>Test extraction visuel</h3>
+<canvas id="test-canvas" width="200" height="50" style="display:block;margin:10px 0;border:1px solid #ccc;"></canvas>
+<button onclick="testExtraction()">Tester l'extraction sur le canvas</button>
+<div id="extraction-result" style="margin-top:10px;"></div>
 
-    assert('noir pur', nameColor('#0a0a0a'), 'NOIR');
-    assert('blanc cassé', nameColor('#f5f5f0'), 'BLANC CASSÉ');
-    assert('graphite', nameColor('#2d2d2d'), 'GRAPHITE');
-    assert('terracotta', nameColor('#C8502A'), 'TERRACOTTA');
-    assert('ocre doré', nameColor('#E8C547'), 'OCRE DORÉ');
-    assert('sauge', nameColor('#8BA888'), 'SAUGE');
-    assert('marine', nameColor('#1a2b5c'), 'MARINE');
-    assert('bordeaux', nameColor('#5c1a1a'), 'BORDEAUX');
+<script src="../content/color-namer.js"></script>
+<script src="../content/extractor.js"></script>
+<script>
+  const results = document.getElementById('results');
+  let passed = 0, failed = 0;
+  function assert(description, actual, expected) {
+    const ok = actual === expected;
+    ok ? passed++ : failed++;
+    results.innerHTML += `<div class="${ok ? 'pass' : 'fail'}">${ok ? '✓' : '✗'} ${description}: got "${actual}"${ok ? '' : ` (expected "${expected}")`}</div>`;
+  }
+  assert('noir pur', nameColor('#0a0a0a'), 'NOIR');
+  assert('blanc cassé', nameColor('#f5f5f0'), 'BLANC CASSÉ');
+  assert('graphite', nameColor('#2d2d2d'), 'GRAPHITE');
+  assert('terracotta', nameColor('#C8502A'), 'TERRACOTTA');
+  assert('ocre doré', nameColor('#E8C547'), 'OCRE DORÉ');
+  assert('sauge', nameColor('#8BA888'), 'SAUGE');
+  assert('marine', nameColor('#1a2b5c'), 'MARINE');
+  assert('bordeaux', nameColor('#5c1a1a'), 'BORDEAUX');
+  results.innerHTML += `<hr><strong>${passed} passés, ${failed} échoués</strong>`;
 
-    results.innerHTML += `<hr><strong>${passed} passés, ${failed} échoués</strong>`;
-  </script>
+  const canvas = document.getElementById('test-canvas');
+  const ctx = canvas.getContext('2d');
+  const testColors = ['#C8502A','#E8C547','#8BA888','#2D3142','#EDE5D8'];
+  testColors.forEach((c, i) => {
+    ctx.fillStyle = c;
+    ctx.fillRect(i * 40, 0, 40, 50);
+  });
+
+  async function testExtraction() {
+    const url = canvas.toDataURL('image/png');
+    const img = await new Promise(r => { const i = new Image(); i.onload = () => r(i); i.src = url; });
+    const c2 = document.createElement('canvas');
+    c2.width = 200; c2.height = 50;
+    c2.getContext('2d').drawImage(img, 0, 0);
+    const data = c2.getContext('2d').getImageData(0, 0, 200, 50).data;
+    const pixels = [];
+    for (let i = 0; i < data.length; i += 4) pixels.push([data[i], data[i+1], data[i+2]]);
+    const sampled = samplePixels(pixels.filter((_, i) => i % 4 === 0), 1);
+    const cents = kMeansPlusPlus(sampled, 5);
+    const clusters = runKMeans(sampled, cents, 20);
+    const colors = clustersToHex(clusters);
+    const out = document.getElementById('extraction-result');
+    out.innerHTML = colors.map(c =>
+      `<span style="display:inline-flex;align-items:center;gap:6px;margin:4px;background:#fff;padding:4px 8px;border-radius:4px;">
+        <span style="width:16px;height:16px;background:${c.hex};border-radius:3px;border:1px solid #ccc;display:inline-block;"></span>
+        <b>${c.hex}</b> — ${c.name}
+      </span>`
+    ).join('');
+  }
+</script>
 </body>
 </html>
