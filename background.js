@@ -10,6 +10,13 @@ async function activateCapture() {
   try {
     const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
     if (!tab?.id) return;
+
+    // Non-injectable pages: chrome://, chrome-extension://, about://
+    if (!tab.url || tab.url.startsWith('chrome') || tab.url.startsWith('about')) {
+      console.warn('Chromapix: cannot inject on this page type.');
+      return;
+    }
+
     try {
       await chrome.scripting.executeScript({
         target: { tabId: tab.id },
