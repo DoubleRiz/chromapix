@@ -1,0 +1,114 @@
+<h2>3 directions design pour Chromapix</h2>
+<p class="subtitle">Fond clair, identité forte. Clique sur celle qui t'attire le plus.</p>
+
+<div class="cards">
+
+  <!-- Option A : Bauhaus / typographique -->
+  <div class="card" data-choice="bauhaus" onclick="toggleSelect(this)">
+    <div class="card-image" style="background:#f5f0eb;padding:20px;border-radius:10px;">
+      <div style="font-family:'Georgia',serif;font-size:10px;color:#999;letter-spacing:3px;text-transform:uppercase;margin-bottom:10px;">CHROMAPIX</div>
+      <div style="display:flex;height:48px;border-radius:4px;overflow:hidden;margin-bottom:12px;">
+        <div style="flex:1;background:#1B1B1B;"></div>
+        <div style="flex:1;background:#D4512A;"></div>
+        <div style="flex:1;background:#E8C547;"></div>
+        <div style="flex:1;background:#3A6B8A;"></div>
+        <div style="flex:1;background:#F2EDE4;border:1px solid #ddd;"></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:4px;">
+        <div style="display:flex;align-items:baseline;justify-content:space-between;border-bottom:1px solid #e0d9d0;padding-bottom:4px;">
+          <span style="font-family:monospace;font-size:14px;font-weight:700;color:#1B1B1B;">01</span>
+          <span style="font-family:monospace;font-size:13px;color:#1B1B1B;">#1B1B1B</span>
+          <div style="width:14px;height:14px;background:#1B1B1B;border-radius:2px;"></div>
+        </div>
+        <div style="display:flex;align-items:baseline;justify-content:space-between;border-bottom:1px solid #e0d9d0;padding-bottom:4px;">
+          <span style="font-family:monospace;font-size:14px;font-weight:700;color:#D4512A;">02</span>
+          <span style="font-family:monospace;font-size:13px;color:#1B1B1B;">#D4512A</span>
+          <div style="width:14px;height:14px;background:#D4512A;border-radius:2px;"></div>
+        </div>
+        <div style="display:flex;align-items:baseline;justify-content:space-between;">
+          <span style="font-family:monospace;font-size:14px;font-weight:700;color:#E8C547;">03</span>
+          <span style="font-family:monospace;font-size:13px;color:#1B1B1B;">#E8C547</span>
+          <div style="width:14px;height:14px;background:#E8C547;border-radius:2px;"></div>
+        </div>
+      </div>
+      <div style="margin-top:10px;background:#1B1B1B;color:#f5f0eb;text-align:center;padding:6px;border-radius:3px;font-family:monospace;font-size:11px;letter-spacing:1px;">COPIER TOUT</div>
+    </div>
+    <div class="card-body">
+      <h3>Bauhaus / Typographique</h3>
+      <p>Fond crème chaud, typographie serif, numérotation visible. Inspiré des outils de design old-school — Pantone, guides de style imprimés. Intemporel.</p>
+    </div>
+  </div>
+
+  <!-- Option B : Glassmorphism clair + accents néon subtils -->
+  <div class="card" data-choice="glass" onclick="toggleSelect(this)">
+    <div class="card-image" style="background:linear-gradient(135deg,#e0eaff 0%,#fce4ff 50%,#ffe4e4 100%);padding:20px;border-radius:10px;">
+      <div style="background:rgba(255,255,255,0.55);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.8);border-radius:12px;padding:14px;">
+        <div style="display:flex;gap:4px;height:40px;border-radius:8px;overflow:hidden;margin-bottom:10px;box-shadow:0 2px 8px rgba(0,0,0,0.08);">
+          <div style="flex:1;background:#5B4FE8;"></div>
+          <div style="flex:1;background:#E84FA0;"></div>
+          <div style="flex:1;background:#F5A623;"></div>
+          <div style="flex:1;background:#2CC9A0;"></div>
+          <div style="flex:1;background:#F0F0F0;"></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:5px;">
+          <div style="display:flex;align-items:center;gap:8px;background:rgba(255,255,255,0.7);border-radius:8px;padding:5px 8px;">
+            <div style="width:18px;height:18px;border-radius:5px;background:#5B4FE8;box-shadow:0 0 8px rgba(91,79,232,0.5);"></div>
+            <span style="font-family:monospace;font-size:12px;color:#333;flex:1;">#5B4FE8</span>
+            <span style="font-size:10px;color:#888;background:rgba(0,0,0,0.07);padding:2px 7px;border-radius:4px;font-family:sans-serif;">⌘C</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;background:rgba(255,255,255,0.7);border-radius:8px;padding:5px 8px;">
+            <div style="width:18px;height:18px;border-radius:5px;background:#E84FA0;box-shadow:0 0 8px rgba(232,79,160,0.5);"></div>
+            <span style="font-family:monospace;font-size:12px;color:#333;flex:1;">#E84FA0</span>
+            <span style="font-size:10px;color:#888;background:rgba(0,0,0,0.07);padding:2px 7px;border-radius:4px;font-family:sans-serif;">⌘C</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;background:rgba(255,255,255,0.7);border-radius:8px;padding:5px 8px;">
+            <div style="width:18px;height:18px;border-radius:5px;background:#F5A623;box-shadow:0 0 8px rgba(245,166,35,0.4);"></div>
+            <span style="font-family:monospace;font-size:12px;color:#333;flex:1;">#F5A623</span>
+            <span style="font-size:10px;color:#888;background:rgba(0,0,0,0.07);padding:2px 7px;border-radius:4px;font-family:sans-serif;">⌘C</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>Glass / Gradient doux</h3>
+      <p>Fond en gradient pastel, carte en verre dépoli, glow coloré sur chaque swatch. Moderne sans être dark. S'adapte aux couleurs extraites.</p>
+    </div>
+  </div>
+
+  <!-- Option C : Brutaliste / editorial -->
+  <div class="card" data-choice="brutal" onclick="toggleSelect(this)">
+    <div class="card-image" style="background:#ffffff;padding:20px;border-radius:10px;border:2px solid #000;">
+      <div style="font-family:monospace;font-size:9px;letter-spacing:2px;color:#000;margin-bottom:8px;border-bottom:2px solid #000;padding-bottom:6px;">CHROMAPIX / PALETTE EXTRACT</div>
+      <div style="display:flex;height:52px;border:2px solid #000;margin-bottom:10px;">
+        <div style="flex:1;background:#FF3B00;border-right:2px solid #000;"></div>
+        <div style="flex:1;background:#FFD600;border-right:2px solid #000;"></div>
+        <div style="flex:1;background:#0038FF;border-right:2px solid #000;"></div>
+        <div style="flex:1;background:#00C853;border-right:2px solid #000;"></div>
+        <div style="flex:1;background:#F5F5F5;"></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:0;">
+        <div style="display:flex;align-items:center;border:2px solid #000;border-bottom:none;padding:5px 8px;gap:8px;">
+          <div style="width:16px;height:16px;background:#FF3B00;border:1.5px solid #000;"></div>
+          <span style="font-family:monospace;font-size:12px;font-weight:700;">#FF3B00</span>
+          <span style="margin-left:auto;font-size:10px;font-family:monospace;border:1.5px solid #000;padding:1px 6px;cursor:pointer;">COPY</span>
+        </div>
+        <div style="display:flex;align-items:center;border:2px solid #000;border-bottom:none;padding:5px 8px;gap:8px;">
+          <div style="width:16px;height:16px;background:#FFD600;border:1.5px solid #000;"></div>
+          <span style="font-family:monospace;font-size:12px;font-weight:700;">#FFD600</span>
+          <span style="margin-left:auto;font-size:10px;font-family:monospace;border:1.5px solid #000;padding:1px 6px;cursor:pointer;">COPY</span>
+        </div>
+        <div style="display:flex;align-items:center;border:2px solid #000;padding:5px 8px;gap:8px;">
+          <div style="width:16px;height:16px;background:#0038FF;border:1.5px solid #000;"></div>
+          <span style="font-family:monospace;font-size:12px;font-weight:700;">#0038FF</span>
+          <span style="margin-left:auto;font-size:10px;font-family:monospace;border:1.5px solid #000;padding:1px 6px;cursor:pointer;">COPY</span>
+        </div>
+      </div>
+      <div style="margin-top:8px;background:#000;color:#fff;text-align:center;padding:7px;font-family:monospace;font-size:11px;letter-spacing:2px;cursor:pointer;">[ COPY ALL ]</div>
+    </div>
+    <div class="card-body">
+      <h3>Brutaliste / Editorial</h3>
+      <p>Fond blanc pur, bordures noires épaisses, typographie monospace, zéro border-radius. Inspiré des magazines et outils de design print. Très distinctif.</p>
+    </div>
+  </div>
+
+</div>

@@ -1,0 +1,35 @@
+<h2>Quel format copier en un clic ?</h2>
+<p class="subtitle">Pour chaque couleur de la palette, quel est le format que tu veux avoir directement dans le presse-papier ?</p>
+
+<div class="options" data-multiselect>
+  <div class="option" data-choice="hex" onclick="toggleSelect(this)">
+    <div class="letter">A</div>
+    <div class="content">
+      <h3>HEX seul</h3>
+      <p><code style="background:#161b22;padding:2px 6px;border-radius:4px;color:#58a6ff;">#1A2B3C</code> — Le minimum, le plus universel</p>
+    </div>
+  </div>
+  <div class="option" data-choice="hex-rgb" onclick="toggleSelect(this)">
+    <div class="letter">B</div>
+    <div class="content">
+      <h3>HEX + RGB</h3>
+      <p><code style="background:#161b22;padding:2px 6px;border-radius:4px;color:#58a6ff;">#1A2B3C</code> &nbsp;<code style="background:#161b22;padding:2px 6px;border-radius:4px;color:#7ee787;">rgb(26, 43, 60)</code></p>
+    </div>
+  </div>
+  <div class="option" data-choice="css-var" onclick="toggleSelect(this)">
+    <div class="letter">C</div>
+    <div class="content">
+      <h3>CSS Variable</h3>
+      <p><code style="background:#161b22;padding:2px 6px;border-radius:4px;color:#d2a8ff;">--color-primary: #1A2B3C;</code></p>
+    </div>
+  </div>
+  <div class="option" data-choice="tailwind" onclick="toggleSelect(this)">
+    <div class="letter">D</div>
+    <div class="content">
+      <h3>Config Tailwind</h3>
+      <p><code style="background:#161b22;padding:2px 6px;border-radius:4px;color:#ffa657;">primary: '#1A2B3C'</code> — pour <code>tailwind.config.js</code></p>
+    </div>
+  </div>
+</div>
+
+<p class="subtitle" style="margin-top:16px;">Tu peux en sélectionner plusieurs — ce sera affiché pour chaque couleur.</p>

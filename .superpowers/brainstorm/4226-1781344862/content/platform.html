@@ -1,0 +1,61 @@
+<h2>Quelle plateforme pour Chromapix ?</h2>
+<p class="subtitle">Le choix de la plateforme détermine le flux utilisateur, la complexité de développement et les capacités de l'outil.</p>
+
+<div class="cards">
+  <div class="card" data-choice="extension" onclick="toggleSelect(this)">
+    <div class="card-image" style="background:#1a1a2e;padding:20px;border-radius:8px;font-family:monospace;">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;">
+        <div style="width:16px;height:16px;background:#4f8ef7;border-radius:3px;"></div>
+        <span style="color:#a0aec0;font-size:12px;">Chrome — onglet actif</span>
+      </div>
+      <div style="background:#0d1117;border-radius:6px;padding:12px;">
+        <div style="display:flex;gap:6px;margin-bottom:8px;">
+          <div style="width:8px;height:8px;border-radius:50%;background:#ff5f56;"></div>
+          <div style="width:8px;height:8px;border-radius:50%;background:#ffbd2e;"></div>
+          <div style="width:8px;height:8px;border-radius:50%;background:#27c93f;"></div>
+        </div>
+        <div style="height:60px;background:#161b22;border-radius:4px;display:flex;align-items:center;justify-content:center;color:#58a6ff;font-size:11px;">Dribbble / Figma / site web</div>
+        <div style="margin-top:8px;background:#21262d;border-radius:4px;padding:8px;font-size:10px;color:#8b949e;">
+          <span style="color:#f0f6fc;">🎨 Raccourci : ⌘⇧C</span><br>
+          <span style="color:#7ee787;">→ Sélection zone active</span>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>Extension Chrome</h3>
+      <p>Raccourci clavier → sélection zone sur la page → popup avec palette. Fonctionne sur n'importe quel site web ouvert.</p>
+      <div class="pros-cons">
+        <div class="pros"><h4>Pour</h4><ul><li>Accès immédiat à tout site web</li><li>Pas d'installation lourde</li><li>Synchronisation Chrome</li></ul></div>
+        <div class="cons"><h4>Contre</h4><ul><li>Limité aux pages web</li><li>Pas d'accès aux apps bureau</li><li>Soumis aux politiques Chrome Web Store</li></ul></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" data-choice="desktop" onclick="toggleSelect(this)">
+    <div class="card-image" style="background:#1a1a2e;padding:20px;border-radius:8px;font-family:monospace;">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;">
+        <div style="width:16px;height:16px;background:#68d391;border-radius:3px;"></div>
+        <span style="color:#a0aec0;font-size:12px;">Tout l'écran accessible</span>
+      </div>
+      <div style="background:#0d1117;border-radius:6px;padding:12px;">
+        <div style="display:flex;gap:8px;height:60px;">
+          <div style="flex:1;background:#1f2937;border-radius:4px;display:flex;align-items:center;justify-content:center;color:#9ca3af;font-size:9px;text-align:center;">Figma<br>app</div>
+          <div style="flex:1;background:#1f2937;border-radius:4px;display:flex;align-items:center;justify-content:center;color:#9ca3af;font-size:9px;text-align:center;">Jeu<br>vidéo</div>
+          <div style="flex:1;background:#1f2937;border-radius:4px;display:flex;align-items:center;justify-content:center;color:#9ca3af;font-size:9px;text-align:center;">Photo</div>
+        </div>
+        <div style="margin-top:8px;background:#21262d;border-radius:4px;padding:8px;font-size:10px;color:#8b949e;">
+          <span style="color:#f0f6fc;">⌘⇧C depuis n'importe où</span><br>
+          <span style="color:#7ee787;">→ Outil de capture système</span>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>App Desktop (Electron / Tauri)</h3>
+      <p>Raccourci global → capture d'écran système → sélection zone → popup palette. Fonctionne sur tout : apps, jeux, Figma, etc.</p>
+      <div class="pros-cons">
+        <div class="pros"><h4>Pour</h4><ul><li>Capture tout l'écran (pas que le web)</li><li>Raccourci global système</li><li>Ton flux décrit exactement</li></ul></div>
+        <div class="cons"><h4>Contre</h4><ul><li>Installation requise</li><li>Plus complexe à builder</li><li>Maintenance par OS (Mac/Win)</li></ul></div>
+      </div>
+    </div>
+  </div>
+</div>

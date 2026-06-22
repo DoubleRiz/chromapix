@@ -23,11 +23,12 @@ function showPopup(colors, rect) {
     borderRadius: '12px',
     overflow: 'hidden',
     background: '#f7f2eb',
+    border: '1px solid rgba(0,0,0,0.13)',
   });
 
-  // Bande palette
+  // Bande palette (aussi poignée de déplacement)
   const band = document.createElement('div');
-  Object.assign(band.style, { display: 'flex', height: '64px' });
+  Object.assign(band.style, { display: 'flex', height: '64px', cursor: 'grab' });
   colors.forEach((color, i) => {
     const swatch = document.createElement('div');
     Object.assign(swatch.style, {
@@ -143,9 +144,11 @@ function showPopup(colors, rect) {
   // Bouton fermer
   const closeBtn = document.createElement('button');
   Object.assign(closeBtn.style, {
-    position: 'absolute', top: '8px', right: '10px',
-    background: 'transparent', border: 'none', color: 'rgba(255,255,255,0.5)',
-    fontSize: '16px', cursor: 'pointer', lineHeight: '1', padding: '0',
+    position: 'absolute', top: '8px', right: '8px',
+    background: 'rgba(0,0,0,0.28)', border: 'none', color: '#fff',
+    width: '22px', height: '22px', borderRadius: '50%',
+    fontSize: '12px', cursor: 'pointer', lineHeight: '1', padding: '0',
+    display: 'flex', alignItems: 'center', justifyContent: 'center',
     zIndex: '1',
   });
   closeBtn.textContent = '✕';
@@ -159,9 +162,32 @@ function showPopup(colors, rect) {
   popup.appendChild(footer);
   document.body.appendChild(popup);
 
-  // Fermer en cliquant en dehors
+  // Drag depuis la bande palette
+  let dragging = false;
+  let dragOffsetX = 0, dragOffsetY = 0;
+  band.addEventListener('mousedown', (e) => {
+    if (e.target === closeBtn) return;
+    dragging = true;
+    dragOffsetX = e.clientX - popup.getBoundingClientRect().left;
+    dragOffsetY = e.clientY - popup.getBoundingClientRect().top;
+    band.style.cursor = 'grabbing';
+    e.preventDefault();
+  });
+  document.addEventListener('mousemove', (e) => {
+    if (!dragging) return;
+    popup.style.left = (e.clientX - dragOffsetX) + 'px';
+    popup.style.top  = (e.clientY - dragOffsetY) + 'px';
+  });
+  document.addEventListener('mouseup', () => {
+    if (!dragging) return;
+    dragging = false;
+    band.style.cursor = 'grab';
+  });
+
+  // Fermer en cliquant en dehors (ignoré pendant un drag)
   setTimeout(() => {
     document.addEventListener('mousedown', function onOutside(e) {
+      if (dragging) return;
       if (!popup.contains(e.target)) {
         popup.remove();
         document.removeEventListener('mousedown', onOutside);
